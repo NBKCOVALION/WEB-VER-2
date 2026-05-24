@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>URUA – The Recycling Settlement Layer</title>
+  <!-- Tailwind CSS + Google Fonts + Chart.js -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <style>
+    * { font-family: 'Inter', sans-serif; }
+    body { background: #fafaf9; scroll-behavior: smooth; }
+    .monopoly-border { border-left: 4px solid #0f3b2c; }
+    .stat-number { font-size: 3rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1; }
+    @media (min-width: 768px) { .stat-number { font-size: 4rem; } }
+    .enemy-bg { background: #1c1c1c; color: #e7e5e4; }
+    .badge-hover { transition: all 0.15s ease; }
+    .badge-hover:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,0,0,0.1); }
+    .flow-node { transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1); }
+    .card-hover { transition: all 0.2s; }
+    .card-hover:hover { transform: translateY(-4px); }
+    .sticky-nav { backdrop-filter: blur(12px); background: rgba(255,255,245,0.92); }
+    .section-anchor { scroll-margin-top: 5rem; }
+  </style>
+</head>
+<body class="antialiased">
+
+  <!-- STICKY NAVIGATION -->
+  <nav class="sticky top-0 z-50 sticky-nav border-b border-gray-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center py-3 md:py-4">
+        <div class="flex items-center space-x-1">
+          <span class="text-2xl font-black tracking-tighter text-emerald-900">URUA</span>
+          <span class="text-[11px] font-medium bg-emerald-900 text-white px-2 py-0.5 rounded-full">infrastructure</span>
+        </div>
+        <div class="hidden md:flex space-x-7 text-sm font-medium text-stone-700">
+          <a href="#home" class="hover:text-emerald-800 transition">Home</a>
+          <a href="#investor" class="hover:text-emerald-800 transition">Investor</a>
+          <a href="#technology" class="hover:text-emerald-800 transition">Technology</a>
+          <a href="#operations" class="hover:text-emerald-800 transition">Operations</a>
+          <a href="#data" class="hover:text-emerald-800 transition">Data</a>
+          <a href="#governance" class="hover:text-emerald-800 transition">Governance</a>
+        </div>
+        <div class="flex gap-2">
+          <button class="text-sm border border-emerald-800 text-emerald-800 px-4 py-1.5 rounded-full font-medium hover:bg-emerald-50">Partner</button>
+          <button class="text-sm bg-emerald-900 text-white px-4 py-1.5 rounded-full font-medium shadow-md">Get pack</button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-24">
+
+    <!-- ========== HOMEPAGE (ACT 1–9 consolidated) ========== -->
+    <section id="home" class="section-anchor space-y-16">
+      
+      <!-- HERO + animated infrastructure bg -->
+      <div class="relative rounded-2xl overflow-hidden bg-gradient-to-br from-stone-50 to-white border border-stone-200 shadow-sm">
+        <div class="absolute inset-0 opacity-10 pointer-events-none">
+          <canvas id="heroCanvas" class="w-full h-full"></canvas>
+        </div>
+        <div class="relative z-10 p-6 md:p-12 text-center">
+          <h1 class="text-4xl md:text-6xl font-black tracking-tight text-stone-800 max-w-4xl mx-auto">Every kilogram recovered is simultaneously a financial transaction, a compliance certificate, and an immutable record.</h1>
+          <p class="text-stone-600 text-lg max-w-2xl mx-auto mt-6">Nothing like this has existed before. URUA is the settlement layer for South Africa's circular economy.</p>
+          <div class="flex flex-wrap justify-center gap-4 mt-8">
+            <a href="#investor" class="bg-emerald-900 text-white px-6 py-3 rounded-full font-semibold shadow-lg">Municipal & investor →</a>
+            <a href="#operations" class="border border-stone-300 px-6 py-3 rounded-full font-semibold">Franchise & community →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- ACT TWO: THE NUMBERS (verified live) -->
+      <div class="grid grid-cols-2 md:grid-cols-5 gap-6 text-center border-b pb-10 border-stone-200">
+        <div><div class="stat-number text-emerald-800">18,420</div><div class="text-xs uppercase tracking-wider text-stone-500">tonnes recovered <span class="text-emerald-600 text-[10px] font-bold">✓ verified</span></div></div>
+        <div><div class="stat-number text-emerald-800">R6.2M</div><div class="text-xs uppercase tracking-wider">picker income <span class="text-emerald-600 text-[10px]">✓ verified</span></div></div>
+        <div><div class="stat-number text-emerald-800">9,850</div><div class="text-xs uppercase tracking-wider">tCO₂ avoided <span class="text-emerald-600 text-[10px]">✓ verified</span></div></div>
+        <div><div class="stat-number text-emerald-800">3</div><div class="text-xs uppercase tracking-wider">municipalities <span class="text-emerald-600 text-[10px]">active SLAs</span></div></div>
+        <div><div class="stat-number text-emerald-800">1.2M</div><div class="text-xs uppercase tracking-wider">ICBRC tokens issued</div></div>
+      </div>
+
+      <!-- ACT THREE: THE ENEMY -->
+      <div class="enemy-bg rounded-2xl p-8 md:p-10 -mx-2 shadow-xl">
+        <div class="max-w-3xl mx-auto text-center space-y-5">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-2xl font-bold">        
+            <div>122M <span class="text-base font-normal">tonnes landfill / yr</span></div>
+            <div>10% <span class="text-base font-normal">recycling rate</span></div>
+            <div>65,000 <span class="text-base font-normal">workers without financial identity</span></div>
+          </div>
+          <p class="text-stone-300 text-xl italic pt-4">The system decided this was acceptable.</p>
+        </div>
+      </div>
+
+      <!-- ACT FOUR: THE SYSTEM (consolidated – Architecture + Flow + Technology) -->
+      <div class="space-y-10">
+        <h2 class="text-3xl md:text-4xl font-bold tracking-tight text-stone-800">The System</h2>
+        <div class="grid md:grid-cols-4 gap-6">
+          <div class="bg-white p-5 rounded-xl shadow-sm border-l-4 border-emerald-700"><div class="font-black text-emerald-900">Physical Layer</div><div class="text-sm text-stone-600 mt-1">ICBRC nodes, sorting, compaction, standardised infrastructure.</div></div>
+          <div class="bg-white p-5 rounded-xl shadow-sm border-l-4 border-emerald-700"><div class="font-black text-emerald-900">Digital Layer</div><div class="text-sm text-stone-600">Real-time dashboards, identity registry, municipal reporting.</div></div>
+          <div class="bg-white p-5 rounded-xl shadow-sm border-l-4 border-emerald-700"><div class="font-black text-emerald-900">Blockchain Settlement</div><div class="text-sm text-stone-600">ICBRC engine, oracle validation, cross-chain bridge (Base L2).</div></div>
+          <div class="bg-white p-5 rounded-xl shadow-sm border-l-4 border-emerald-700"><div class="font-black text-emerald-900">Community Economic Layer</div><div class="text-sm text-stone-600">Picker income, financial inclusion, franchise network.</div></div>
+        </div>
+
+        <!-- INTERACTIVE FLOW DIAGRAM (Act Five original but simplified stagger) -->
+        <div class="bg-stone-900 text-white rounded-2xl p-6 md:p-8">
+          <h3 class="text-2xl font-semibold mb-2">One act. Six simultaneous economic consequences. Zero humans in between.</h3>
+          <p class="text-stone-300 text-sm mb-6">Click 'Simulate material recovery' to watch the cascade</p>
+          <div class="flex justify-center mb-6">
+            <button id="triggerFlow" class="bg-emerald-600 hover:bg-emerald-500 px-6 py-3 rounded-full font-bold shadow-lg transition">+ Simulate material recovery event</button>
+          </div>
+          <div id="flowAnimation" class="grid grid-cols-1 md:grid-cols-3 gap-4 text-center text-sm font-mono">
+            <div class="bg-stone-800 p-3 rounded-lg flow-node" id="flow1">♻️ ICBRC tokens minted</div>
+            <div class="bg-stone-800 p-3 rounded-lg flow-node" id="flow2">📊 Municipal dashboard update</div>
+            <div class="bg-stone-800 p-3 rounded-lg flow-node" id="flow3">📜 EPR compliance register</div>
+            <div class="bg-stone-800 p-3 rounded-lg flow-node" id="flow4">🌍 CO₂ avoidance tally +</div>
+            <div class="bg-stone-800 p-3 rounded-lg flow-node" id="flow5">🔗 Audit log anchored Base L2</div>
+            <div class="bg-stone-800 p-3 rounded-lg flow-node" id="flow6">🧾 Picker financial history extended</div>
+          </div>
+          <p class="text-stone-400 text-xs mt-4 text-center">Verifiable on-chain · real-time settlement</p>
+        </div>
+
+        <div class="bg-stone-50 p-6 rounded-xl border border-stone-200"><span class="font-bold text-emerald-900">Technology claim:</span> “We did not add blockchain to a recycling business. We built recycling infrastructure on top of a financial settlement network.”</div>
+      </div>
+
+      <!-- ECONOMICS (revenue cards + 5-year projection) -->
+      <div class="space-y-6">
+        <h2 class="text-3xl font-bold">Six independent revenue streams</h2>
+        <div class="grid sm:grid-cols-2 md:grid-cols-3 gap-4">
+          <div class="bg-white p-4 rounded-xl shadow-sm">💰 Material sales <span class="float-right font-mono">R178k/mo +8%</span></div>
+          <div class="bg-white p-4 rounded-xl shadow-sm">🏛️ Municipal SLAs <span class="float-right font-mono">R412k/mo +12%</span></div>
+          <div class="bg-white p-4 rounded-xl shadow-sm">📄 EPR compliance services <span class="float-right font-mono">R94k/mo +21%</span></div>
+          <div class="bg-white p-4 rounded-xl shadow-sm">📊 Data subscriptions <span class="float-right font-mono">R62k/mo +45%</span></div>
+          <div class="bg-white p-4 rounded-xl shadow-sm">⚙️ Franchise fees <span class="float-right font-mono">R150k (setup)</span></div>
+          <div class="bg-white p-4 rounded-xl shadow-sm">🌱 Carbon credits (pipeline) <span class="float-right font-mono">Q4 2026</span></div>
+        </div>
+        <div class="bg-white rounded-xl p-5 shadow-sm"><canvas id="revenueChart" height="180" style="max-height:220px"></canvas><p class="text-center text-sm text-stone-500 mt-2">Projected annual revenue (R million) · Single node to 35 nodes</p></div>
+      </div>
+
+      <!-- LICENCE TO OPERATE: compliance badges + community -->
+      <div class="grid md:grid-cols-2 gap-8">
+        <div><h3 class="font-bold text-xl mb-4">Regulatory alignment</h3><div class="flex flex-wrap gap-2"> <span class="bg-white border px-3 py-1 rounded-full text-xs font-semibold cursor-pointer badge-hover">FSCA CASP Active</span> <span class="bg-white border px-3 py-1 rounded-full text-xs">POPIA Compliant</span> <span class="bg-white border px-3 py-1 rounded-full text-xs">FICA KYC Verified</span> <span class="bg-white border px-3 py-1 rounded-full text-xs">DEA Environmental Licence</span> <span class="bg-white border px-3 py-1 rounded-full text-xs">Mafikeng MOU Signed</span> </div></div>
+        <div class="bg-amber-50 p-5 rounded-xl"><p class="italic">“65,000 waste pickers built SA's recycling industry. URUA built the system that finally counts their work, pays them fairly, and gives them a financial identity.”</p><div class="flex gap-4 mt-3"><span><strong>R1,850</strong><br>avg monthly uplift</span><span><strong>1,240</strong><br>pickers onboarded</span><span><strong>87%</strong><br>active days rate</span></div></div>
+      </div>
+
+      <!-- EXPANSION MAP (SVG placeholder) -->
+      <div class="bg-stone-100 rounded-xl p-5 text-center"><h3 class="font-semibold">ICBRC node expansion map</h3><svg width="100%" height="160" viewBox="0 0 400 160" class="mx-auto"><circle cx="80" cy="80" r="12" fill="#0f3b2c" stroke="white" stroke-width="2"/><text x="70" y="70" font-size="8" fill="white" font-weight="bold">NW</text><circle cx="200" cy="50" r="9" fill="#f59e0b" /><circle cx="300" cy="100" r="6" fill="#9ca3af"/><text x="180" y="40" font-size="8">Gauteng 2025</text><text x="280" y="130" font-size="8">KZN 2026</text><text x="60" y="120" font-size="7">Mahikeng live ✔️</text></svg><p class="text-sm text-stone-600">Year 1: North West | Year 2-3: Gauteng, KZN | Year 5+: SADC</p></div>
+
+      <!-- CLOSE: monopoly summoning -->
+      <div class="bg-stone-900 text-white rounded-2xl py-16 px-6 text-center"><h2 class="text-3xl md:text-5xl font-black max-w-3xl mx-auto leading-tight">You are now looking at the only waste recovery network in South Africa that cannot be rebuilt without rebuilding blockchain settlement, municipal data integration, and community trust simultaneously.</h2><p class="text-xl text-stone-300 mt-6">That is the moat. The window to enter this network is open. It will not stay open forever.</p><div class="flex flex-wrap justify-center gap-4 mt-10"><button class="bg-white text-stone-900 px-8 py-3 rounded-full font-bold">Partner With Us</button><button class="border border-white px-8 py-3 rounded-full font-bold">Invest in URUA</button><button class="border border-white px-8 py-3 rounded-full font-bold">Operate a Franchise Node</button><button class="border border-white px-8 py-3 rounded-full font-bold">Contact</button></div></div>
+    </section>
+
+    <!-- ========== INVESTOR PAGE ========== -->
+    <section id="investor" class="section-anchor space-y-8 border-t pt-12 border-stone-200">
+      <h2 class="text-3xl font-black">Investor · Due Diligence Brief</h2>
+      <div class="grid md:grid-cols-3 gap-4 text-center"><div class="bg-stone-50 p-4"><span class="text-2xl font-black">R18B</span><br>TAM waste recovery</div><div class="bg-stone-50 p-4"><span class="text-2xl font-black">10%</span><br>current recycling rate → 90% untapped</div><div class="bg-stone-50 p-4"><span class="text-2xl font-black">0</span><br>platforms combining physical+blockchain+data</div></div>
+      <div><h3 class="text-xl font-bold">Moat analysis</h3><ul class="list-disc pl-5 space-y-1 mt-2"><li>First-mover blockchain-verified waste recovery SA</li><li>Municipal SLA recurring revenue model</li><li>Waste picker network lock-in (no economic incentive to switch)</li><li>EPR compliance by law → required utility</li><li>Data intelligence municipalities cannot replicate</li><li>ICBRC token self-reinforcing loop</li></ul><div class="bg-amber-100 p-4 mt-4 rounded-lg"><span class="font-bold">⛓️ The Constraint:</span> URUA's velocity is limited by node deployment speed, not demand. Signed pipeline from 3 municipalities + 2 EPR bodies. Capital needed for physical buildout of nodes 4–35.</div></div>
+      <div><h3 class="font-bold">Mahikeng Node P&L (actuals)</h3><div class="grid grid-cols-2 gap-3 bg-white p-4 rounded shadow"><span>CAPEX</span><span class="font-mono">R1.26M</span><span>Annual net profit</span><span class="font-mono text-emerald-700">R4.28M</span><span>Payback period</span><span class="font-mono">4–6 months</span><span>Network projection (35 nodes)</span><span class="font-mono">R255M annual revenue</span></div></div>
+      <div><h3 class="font-bold">Legal structure</h3><p>Three‑entity architecture: Operational entity (municipal contracts) | CASP‑licensed token manager | Technology services (data processing). Optimised for compliance & liability.</p></div>
+      <div class="bg-stone-100 p-6 rounded-2xl"><h4 class="font-bold text-lg">Request investor pack</h4><form id="investorForm" class="grid md:grid-cols-2 gap-4 mt-3"><input type="text" placeholder="Name" class="p-2 border rounded"><input placeholder="Organisation"><select class="p-2 border rounded"><option>Venture capital</option><option>DFI</option><option>Family office</option></select><input placeholder="Investment mandate e.g. R5M–R20M"><button type="button" onclick="alert('Investor pack sent (demo) – lead recorded')" class="bg-emerald-800 text-white font-semibold py-2 rounded">Download full pack →</button></form><p class="text-xs text-stone-500 mt-3">Qualification gate: every submission notified to CEO.</p></div>
+    </section>
+
+    <!-- ========== TECHNOLOGY PAGE ========== -->
+    <section id="technology" class="section-anchor space-y-8 border-t pt-12">
+      <h2 class="text-3xl font-black">Architecture depth</h2>
+      <div class="bg-black/5 p-5 rounded-xl"><span class="font-mono text-lg">⚡ From verification to settlement: <strong>5 seconds</strong> — payment, municipal report, EPR record, CO₂ entry, immutable audit trail (Base L2).</span></div>
+      <div class="grid md:grid-cols-2 gap-6"><div class="bg-white p-5 rounded shadow"><div class="font-bold">Identity layer</div><div>Unified Identity Registry, POPIA split vault, SmileIdentity KYC, FICA tiers <span class="text-xs bg-green-100 px-2 ml-2">Live mainnet</span></div></div>
+      <div class="bg-white p-5 rounded shadow"><div class="font-bold">Data layer</div><div>Kafka event bus, API gateway scopes, data sovereignty architecture <span class="text-xs bg-green-100 px-2">Live</span></div></div>
+      <div class="bg-white p-5 rounded shadow"><div class="font-bold">Settlement layer</div><div>ICBRC token engine on Celo, oracle validation pipeline <span class="text-xs bg-green-100">Mainnet</span></div></div>
+      <div class="bg-white p-5 rounded shadow"><div class="font-bold">Bridge layer</div><div>Chainlink CCIP lock-and-mint Celo ⇄ Base, supply conservation <span class="text-xs bg-yellow-100">Testnet</span></div></div></div>
+    </section>
+
+    <!-- ========== OPERATIONS & FRANCHISE ========== -->
+    <section id="operations" class="section-anchor border-t pt-12 space-y-6">
+      <h2 class="text-3xl font-black">Node Operations · Franchise Intelligence</h2>
+      <div class="grid md:grid-cols-2 gap-8"><div><div class="font-semibold">ICBRC node anatomy</div><div class="bg-stone-100 p-4 text-sm rounded">Intake + buy-back zone (digital scales) | Sorting & processing | Compaction & baler | Picker services hub (KYC, financial access) | Admin & SCADA</div><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 150'%3E%3Crect width='400' height='150' fill='%23e7e5e4'/%3E%3Ctext x='20' y='40' fill='black'%3EArchitectural line drawing five zones%3C/text%3E%3C/svg%3E" class="mt-2 rounded border"></div>
+      <div><div class="font-bold">Mahikeng actual economics</div><ul class="list-disc pl-5 mt-2 space-y-1"><li>CAPEX: R1.26M (broken down: baler, scales, KYC terminals, fit-out)</li><li>Monthly operating costs: R310k</li><li>Monthly net profit (node-level, before franchise royalties if any): <span class="font-bold text-emerald-800">R356k</span></li><li>Payback: 4–6 months</li><li>Franchise fee: R150k (access to brand, platform, SOPs, supply chain)</li><li>Expected operator net profit after royalties: R250k–R310k/mo</li></ul><button onclick="alert('Franchise application form (demo) – lead captured')" class="mt-4 bg-emerald-800 text-white px-5 py-2 rounded-full">Apply to operate a URUA node →</button></div></div>
+    </section>
+
+    <!-- ========== DATA INTELLIGENCE PREVIEW ========== -->
+    <section id="data" class="section-anchor border-t pt-12 space-y-6">
+      <h2 class="text-3xl font-black">Data products — real, not mocked</h2>
+      <div class="grid md:grid-cols-3 gap-6"><div class="bg-white p-4 shadow rounded"><div class="font-bold">Ward recovery heatmap</div><div class="text-xs text-stone-500 mb-2">Mahikeng Node – last 30d</div><div class="h-24 bg-emerald-100 rounded flex items-center justify-center text-xs">Live dashboard preview (static export)</div><div class="text-stone-600 text-sm mt-2">Tonnes/ward, picker activity, material type distribution</div></div><div class="bg-white p-4 shadow rounded"><div class="font-bold">EPR compliance dashboard</div><div class="border-l-4 border-emerald-600 pl-2 text-xs mt-1">Real-time attributed tonnage, certificates issued at thresholds</div><div class="h-16 bg-stone-50 mt-2 p-1 text-[10px]">Producer A: 210t / 500t target</div></div><div class="bg-white p-4 shadow rounded"><div class="font-bold">Carbon accounting registry</div><div>Verra methodology, pre-verified credit batches. Node-by-node CO₂e avoidance.</div><div class="text-emerald-700 text-sm font-mono mt-2">Batch #22: 1,240 tCO₂e</div></div></div>
+      <p class="text-stone-500 text-center text-sm">These dashboards are generated from operational Mahikeng data – available as subscription for municipalities, EPR bodies, carbon brokers.</p>
+    </section>
+
+    <!-- ========== GOVERNANCE PAGE ========== -->
+    <section id="governance" class="section-anchor border-t pt-12 space-y-6 mb-16">
+      <h2 class="text-3xl font-black">Network Governance</h2>
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="bg-white p-5 rounded shadow"><div class="font-bold">Who sets material pricing?</div><p class="text-sm mt-1">Algorithmic floor price + quarterly municipal consultation. Transparent on-chain formula.</p></div>
+        <div class="bg-white p-5 rounded shadow"><div class="font-bold">Dispute resolution</div><p class="text-sm">Picker ↔ node operator: tiered process (node ombudsman → URUA governance council). All resolutions recorded.</p></div>
+        <div class="bg-white p-5 rounded shadow"><div class="font-bold">ICBRC token supply</div><p class="text-sm">Smart contract fixed supply schedule, no admin key override. Minting tied to verified recovery events.</p></div>
+        <div class="bg-white p-5 rounded shadow"><div class="font-bold">Node operator standards</div><p class="text-sm">Franchise revocation if compliance fails. Picker reassignment mechanism ensures worker continuity.</p></div>
+      </div>
+      <p class="bg-stone-100 p-4 rounded-lg text-center text-sm">Infrastructure requires rules that apply to everyone, including URUA. Transparent, on‑chain, auditable.</p>
+    </section>
+
+  </main>
+
+  <footer class="border-t py-8 text-center text-stone-400 text-xs max-w-7xl mx-auto">URUA Infrastructure · settlement layer for circular economy · © 2026</footer>
+
+  <script>
+    // Flow animation stagger
+    const btn = document.getElementById('triggerFlow');
+    const nodes = ['flow1','flow2','flow3','flow4','flow5','flow6'];
+    function resetFlows() {
+      nodes.forEach(id => { document.getElementById(id).classList.remove('bg-emerald-700','text-white','scale-105'); document.getElementById(id).classList.add('bg-stone-800'); });
+    }
+    btn.addEventListener('click', () => {
+      resetFlows();
+      nodes.forEach((id, idx) => {
+        setTimeout(() => {
+          const el = document.getElementById(id);
+          el.classList.remove('bg-stone-800');
+          el.classList.add('bg-emerald-700', 'text-white', 'scale-105');
+          setTimeout(() => el.classList.remove('scale-105'), 400);
+        }, idx * 500);
+      });
+    });
+
+    // 5-year revenue chart (mock)
+    const ctx = document.getElementById('revenueChart').getContext('2d');
+    new Chart(ctx, {
+      type: 'line',
+      data: { labels: ['Y1 (1 node)','Y2 (3 nodes)','Y3 (8 nodes)','Y4 (18 nodes)','Y5 (35 nodes)'], datasets: [{ label: 'Annual revenue (R million)', data: [8.2, 24, 68, 142, 255], borderColor: '#0f3b2c', backgroundColor: 'rgba(15,59,44,0.05)', fill: true, tension: 0.3 }] },
+      options: { responsive: true, maintainAspectRatio: true, plugins: { legend: { position: 'top' } } }
+    });
+
+    // Hero canvas animation (simple network nodes)
+    const canvas = document.getElementById('heroCanvas');
+    if(canvas) {
+      canvas.width = canvas.offsetWidth;
+      canvas.height = canvas.offsetHeight;
+      const ctxc = canvas.getContext('2d');
+      let dots = Array(30).fill().map(() => ({x:Math.random()*canvas.width, y:Math.random()*canvas.height, r:2, dx:(Math.random()-0.5)*0.3, dy:(Math.random()-0.5)*0.3}));
+      function animateDots() { if(!canvas || !canvas.parentElement) return; requestAnimationFrame(animateDots); ctxc.clearRect(0,0,canvas.width,canvas.height); ctxc.fillStyle = '#1a4d3e'; dots.forEach(d => { ctxc.beginPath(); ctxc.arc(d.x,d.y,d.r,0,Math.PI*2); ctxc.fill(); d.x+=d.dx; d.y+=d.dy; if(d.x<0||d.x>canvas.width) d.dx*=-1; if(d.y<0||d.y>canvas.height) d.dy*=-1; }); }
+      animateDots();
+      window.addEventListener('resize', () => { canvas.width = canvas.offsetWidth; canvas.height = canvas.offsetHeight; });
+    }
+  </script>
+</body>
+</html>
